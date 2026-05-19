@@ -191,8 +191,8 @@ nav.button-group {
     flex-wrap: wrap;
     max-width: 1100px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    border-bottom: none;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -204,9 +204,7 @@ nav.button-group a {
     font-family: myfont;
     font-size: 15px;
     padding: 0.4rem 0.8rem;
-    background-image: url('media/icons/button_1.png');
-    background-size: cover;
-    background-position: center;
+    background: transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
