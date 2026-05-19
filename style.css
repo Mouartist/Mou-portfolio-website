@@ -1,0 +1,439 @@
+/* Body layoud style */
+body{
+min-height: 100vh; /* Ensure full page height */
+display: flex;
+flex-direction: column;
+margin: 0;
+top:20;
+bottom:0;
+position: relative; 
+background-color: rgb(28, 3, 81);
+font-family: myfont;
+font-size: 15px;
+}
+
+/* Texts style */
+h1{
+font-family: myfont;
+color: indigo;
+font-size: 25px;
+}
+ @font-face{
+    font-family: myfont;
+    src: url(media/Starborn.otf);
+    }
+
+/* text 1 style */
+h4{
+ font-family: 'MyDownloadedFont', Impact, Haettenschweiler, 'Arial Narrow', sans-serif;
+    color: rgb(87, 37, 167);
+    font-size: 18px;
+    margin: 5px 0;     /* reduced vertical spacing */
+    line-height: 1.05; /* tighter spacing between lines */
+}
+@font-face {
+  font-family: 'MyDownloadedFont';
+  src: url('media/Caprasimo-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+/* text 2 style */  
+h2{
+font-family: monaco;
+color: slateblue;
+font-size: 10px;
+}
+/* Paragraph style */    
+ p{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: darkslateblue;
+    font-size: 17px;
+    margin: 10px auto;  /* center paragraph and let it size by max-width */
+    max-width: 900px;  /* increased for larger screens */
+}
+
+/* center the Main content container */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* horizontally center children */
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    flex: 1;  /* grow to fill available vertical space */
+    padding: 2rem 1rem;  /* add breathing room */
+    gap: 1rem;  /* spacing between children (paragraph, image-row, etc.) */
+}
+
+/* reset generic image-row rule to let per-image classes control size */
+.image-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* keep portrait baseline for overlap */
+    gap: 1rem;
+    position: relative;      /* container for absolute .title */
+    padding: 0 1rem;
+}
+
+/* portrait stays in normal flow */
+.image-row img.portrait {
+    position: relative;
+    z-index: 1;
+    width: 420px;
+    max-width: 80%;
+    border: 5px solid black;
+}
+
+/* title sits above and to the right of the portrait */
+.image-row img.title {
+    position: relative;    /* NOT absolute */
+    z-index: 2;
+    width: 650px;          /* adjust to taste */
+    max-width: 80%;
+    height: auto;
+    margin-left: -50px;    /* overlap horizontally (tweak value) */
+    margin-top: -15px;     /* lift up to overlap (tweak value) */
+}
+
+/* responsive: stack and remove overlap on small screens */
+@media (max-width: 600px) {
+    .image-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .image-row img.title {
+        margin-left: 0;
+        margin-top: 0;
+        width: 80%;
+        max-width: none;
+    }
+    .image-row img.portrait {
+        width: 80%;
+        max-width: none;
+    }
+}
+
+/* -----------------must change and clean all the following information */
+
+/* links? */
+  a {
+ text-decoration: none;
+}
+
+a img {
+ border: none;
+display: inline-block;
+      }
+
+    li a{
+    float: left;
+    text-align: center;
+    padding: 15px;
+    text-decoration: none;
+    color: indigo;
+    }
+    
+    li a:hover{
+    color: lightblue;
+    background-color: lavender;
+    }
+
+    /* Footer styles */
+    .site-footer {
+        margin-top: 10px; /* Push footer to the bottom */
+        padding: 20px;
+        text-align: center;
+      }
+      
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .footer-content img {
+        width: 30px;
+        margin: 0 5px;
+      }
+      
+      .footer-content p {
+        margin: 0;
+        font-size: 14px;
+      }
+      
+  /* Center container horizontally and vertically */
+  .center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 8vh;
+  }
+    /* Button group layout */
+nav.button-group {
+    display: flex;
+    align-items: center;      /* vertical center for links + image */
+    justify-content: center;  /* center the whole group horizontally */
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    flex-wrap: wrap;          /* allows wrapping on small screens */
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+nav.button-group a {
+    text-decoration: none;
+    color: indigo;
+    font-family: myfont;
+    font-size: 15px;
+    padding: 0.4rem 0.8rem;
+    background-image: url('media/icons/button_1.png');
+    background-size: cover;
+    background-position: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* remove large margins that push the nav down */
+    margin: 0;
+}
+
+nav.button-group img {
+    display: block;
+    width: 210px; /* desired width for MouStamp.png */
+    height: auto;
+    object-fit: contain;
+    margin: 0 0.5rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+    nav.button-group {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    nav.button-group img {
+        width: 140px;
+    }
+    nav.button-group a {
+        padding: 0.3rem 0.6rem;
+        width: auto;
+    }
+}
+/* Hover effect for buttons*/
+nav.button-group a:hover {
+  transform: scale(1.1); /* Zoom in */
+  }
+
+  .section {
+    padding: 20px;
+    margin: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+   /* social i cons*/  
+.social-links {
+    text-align: center;
+  }
+  .social-links img {
+    width: 50px;
+    height: 50px;
+    transition: transform 0.3s ease;
+    margin: 8px; /* Space between icons */
+  }
+  .social-links img:hover {
+    transform: scale(1.2); /* Zoom in */
+  }
+
+  /* contact links style*/
+  .contact-links {
+text-align: center;
+}
+.contact-links img:hover {
+transform: scale(1.2); /* Zoom in */
+}
+/* Disable hover only for the specific image */
+img.no-hover {
+  transition: none !important;
+}
+img.no-hover:hover {
+  transform: none !important;
+  cursor: default;
+}
+
+/* Gallery styles: 3 images per row */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-items: center;
+  align-items: start;
+  padding: 0 10px;
+  box-sizing: border-box;
+  margin: 0 auto;         /* center the gallery horizontally */
+  max-width: 1200px;      /* optional: limit max width */
+  width: 100%;
+}
+
+.gallery figure {
+  margin: 0;
+  width: 100%;
+}
+
+.gallery img {
+  width: 80%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* figcaption styling: inherit color from h1 and center */
+figcaption {
+  font-family: myfont;
+  color: indigo;        /* match h1 color */
+  font-size: 15px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+/* YouTube video section styles */
+.Youtube-videos {
+  display: flex;
+  flex-direction: row;      /* put images side by side */
+  flex-wrap: wrap;         /* wrap on small screens */
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 2rem 1rem;      /* add padding for spacing */
+  margin: 0 auto;          /* center horizontally */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.Youtube-videos a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.Youtube-videos img {
+  width: 320px;            /* desktop size */
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .Youtube-videos img {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/*Scrolling through pages button design*/
+.scrolling-buttons {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    z-index: 1000;
+    background: transparent;
+    pointer-events: auto;
+}
+
+.scroll-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: indigo;
+    font-size: 15px;
+    font-family: myfont;
+    line-height: 1;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.12s ease;
+    user-select: none;
+}
+
+/* next button uses your button_2 image and has more width for text */
+.scroll-btn.btn-next{
+    background-image: url('media/icons/button_2.png');
+    width: 104px;
+    height: 76px;
+    border-radius: 6px;
+}
+
+/* back/menu button uses star icon */
+.scroll-btn.btn-back{
+    background-image: url('media/icons/Star Icon.png');
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+}
+
+/* Optional hover */
+.scroll-btn:hover { transform: scale(1.06); }
+
+@media (max-width: 480px){
+    .scroll-btn.btn-next{ width: 68px; height:44px; font-size:12px; }
+    .scroll-btn.btn-back{ width: 44px; height:44px; font-size:12px; }
+}
+
+/* Star list styles for the about page*/
+.star-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1rem 0;
+  display: inline-block;   /* keep the whole list centered as a block */
+  text-align: left;        /* left-align each list item */
+  max-width: 650px;        /* optional width to control line length */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* move text closer to the star and keep spacing consistent */
+.star-list li {
+  position: relative;
+  padding-left: 26px;      /* smaller gap between star and text */
+  margin: 0.25rem 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 17px;
+  color: darkslateblue;
+}
+
+/* star marker */
+.star-list li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  top: 0.08rem;
+  color: gold;
+  font-size: 18px;
+  line-height: 1;
+}
