@@ -204,7 +204,10 @@ nav.button-group a {
     font-family: myfont;
     font-size: 15px;
     padding: 0.4rem 0.8rem;
-    background: transparent;
+    background-image: url('media/icons/button_1.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
